@@ -1,0 +1,109 @@
+{
+  "config": {
+    "step": {
+      "pair": {
+        "title": "Yhdistä Sugar Sense",
+        "description": "Skannaa QR-koodi puhelimellasi tai avaa **[{label}]({url})** ja syötä tämä koodi:\n\n## {code}\n\nKirjaudu sisään Sugar Sense -tililläsi ja napauta **Yhdistä**. Paina sitten täällä **Lähetä**.\n\nHome Assistant näyttää tietoja ja ajaa automaatioita. Se ei koskaan korvaa hälytyksiäsi. Hälytykset pysyvät puhelimessasi.",
+        "data": {
+          "qr_code": "Yhdistä skannaamalla"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Yhdistä Sugar Sense uudelleen",
+        "description": "Tämän Home Assistantin yhteys Sugar Sense -tiliisi katkaistiin. Yhdistä se taas uudella koodilla."
+      }
+    },
+    "progress": {
+      "waiting": "Odotetaan, että yhdistät.\n\nAvaa **{label}**, syötä koodi **{code}** ja napauta **Yhdistä**. Tämä ikkuna sulkeutuu itsestään."
+    },
+    "error": {
+      "code_expired": "Koodi vanheni ennen kuin sitä käytettiin. Tässä on uusi.",
+      "cannot_connect": "Sugar Senseen ei saatu yhteyttä. Tarkista internetyhteys ja yritä uudelleen.",
+      "disabled": "Home Assistantin yhdistäminen on keskeytetty Sugar Sensen puolella. Yritä myöhemmin uudelleen.",
+      "unknown": "Tapahtui jotain odottamatonta. Yritä uudelleen."
+    },
+    "abort": {
+      "already_configured": "Tämä Sugar Sense -tili on jo yhdistetty tähän Home Assistantiin.",
+      "cannot_connect": "Sugar Senseen ei saatu yhteyttä. Tarkista internetyhteys ja yritä uudelleen.",
+      "disabled": "Home Assistantin yhdistäminen on keskeytetty Sugar Sensen puolella. Yritä myöhemmin uudelleen.",
+      "reauth_successful": "Sugar Sense on taas yhdistetty.",
+      "wrong_account": "Kirjauduit sisään eri Sugar Sense -tilillä. Yhdistä uudelleen sillä tilillä, joka oli aiemmin yhdistetty, tai poista tämä integraatio ja lisää se uudestaan."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "glucose": {
+        "name": "Glukoosi"
+      },
+      "trend": {
+        "name": "Trendi",
+        "state": {
+          "falling_fast": "Laskee nopeasti",
+          "falling": "Laskee",
+          "steady": "Vakaa",
+          "rising": "Nousee",
+          "rising_fast": "Nousee nopeasti"
+        }
+      },
+      "change": {
+        "name": "Muutos"
+      },
+      "zone": {
+        "name": "Vyöhyke",
+        "state": {
+          "very_low": "Hyvin matala",
+          "low": "Matala",
+          "in_range": "Tavoitteessa",
+          "high": "Korkea",
+          "very_high": "Hyvin korkea"
+        }
+      },
+      "last_reading": {
+        "name": "Viimeisin lukema"
+      },
+      "time_in_range_today": {
+        "name": "Aika tavoitealueella tänään"
+      },
+      "sensor_day": {
+        "name": "Sensoripäivä"
+      },
+      "sensor_end": {
+        "name": "Sensori päättyy"
+      },
+      "very_low_limit": {
+        "name": "Hyvin matalan raja"
+      },
+      "low_limit": {
+        "name": "Matalan raja"
+      },
+      "high_limit": {
+        "name": "Korkean raja"
+      },
+      "very_high_limit": {
+        "name": "Hyvin korkean raja"
+      }
+    },
+    "binary_sensor": {
+      "in_range": {
+        "name": "Tavoitteessa"
+      },
+      "alerts_paused": {
+        "name": "Hälytykset keskeytetty"
+      }
+    }
+  },
+  "issues": {
+    "premium_required": {
+      "title": "Sugar Sense Premium vaaditaan",
+      "description": "Tili {account} on yhdistetty, mutta glukoosin näyttäminen Home Assistantissa kuuluu Sugar Sense Premiumiin. Aloita Premium Sugar Sense -sovelluksessa, niin lukemat tulevat tänne näkyviin itsestään muutamassa minuutissa."
+    },
+    "no_source": {
+      "title": "Sugar Sensessä ei ole vielä glukoosilähdettä",
+      "description": "Tili {account} on yhdistetty, mutta tilillä ei ole vielä glukoosilähdettä. Avaa Sugar Sense -sovellus ja yhdistä sensorisi. Lukemat tulevat tänne näkyviin itsestään."
+    },
+    "follower_only": {
+      "title": "Tämä Sugar Sense -tili seuraa jotakuta muuta",
+      "description": "Tili {account} on yhdistetty, mutta sillä ei ole omaa glukoosia: se seuraa toista henkilöä. Tämä versio näyttää vain yhdistetyn tilin omat lukemat. Yhdistä sen henkilön tili, joka käyttää sensoria."
+    }
+  }
+}

@@ -1,0 +1,109 @@
+{
+  "config": {
+    "step": {
+      "pair": {
+        "title": "Conectar Sugar Sense",
+        "description": "Escaneie o código QR com seu celular ou abra **[{label}]({url})** e digite este código:\n\n## {code}\n\nEntre com sua conta Sugar Sense e toque em **Conectar**. Depois, pressione **Enviar** aqui.\n\nO Home Assistant mostra e automatiza. Ele nunca substitui seus alertas. Os alertas ficam no seu celular.",
+        "data": {
+          "qr_code": "Escaneie para conectar"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Reconectar Sugar Sense",
+        "description": "Este Home Assistant foi desconectado da sua conta Sugar Sense. Reconecte-o com um novo código."
+      }
+    },
+    "progress": {
+      "waiting": "Aguardando sua conexão.\n\nAbra **{label}**, digite o código **{code}** e toque em **Conectar**. Esta janela se fecha sozinha."
+    },
+    "error": {
+      "code_expired": "Esse código expirou antes de ser usado. Aqui está um novo.",
+      "cannot_connect": "Não foi possível acessar o Sugar Sense. Verifique a conexão de internet e tente de novo.",
+      "disabled": "A conexão com o Home Assistant está em pausa do lado do Sugar Sense. Tente de novo mais tarde.",
+      "unknown": "Aconteceu algo inesperado. Tente de novo."
+    },
+    "abort": {
+      "already_configured": "Esta conta Sugar Sense já está conectada a este Home Assistant.",
+      "cannot_connect": "Não foi possível acessar o Sugar Sense. Verifique a conexão de internet e tente de novo.",
+      "disabled": "A conexão com o Home Assistant está em pausa do lado do Sugar Sense. Tente de novo mais tarde.",
+      "reauth_successful": "O Sugar Sense está conectado de novo.",
+      "wrong_account": "Você entrou com outra conta Sugar Sense. Reconecte com a conta que estava conectada antes, ou remova esta integração e adicione-a de novo."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "glucose": {
+        "name": "Glicose"
+      },
+      "trend": {
+        "name": "Tendência",
+        "state": {
+          "falling_fast": "Caindo rápido",
+          "falling": "Caindo",
+          "steady": "Estável",
+          "rising": "Subindo",
+          "rising_fast": "Subindo rápido"
+        }
+      },
+      "change": {
+        "name": "Variação"
+      },
+      "zone": {
+        "name": "Zona",
+        "state": {
+          "very_low": "Muito baixa",
+          "low": "Baixa",
+          "in_range": "No alvo",
+          "high": "Alta",
+          "very_high": "Muito alta"
+        }
+      },
+      "last_reading": {
+        "name": "Última leitura"
+      },
+      "time_in_range_today": {
+        "name": "Tempo no alvo hoje"
+      },
+      "sensor_day": {
+        "name": "Dia do sensor"
+      },
+      "sensor_end": {
+        "name": "Fim do sensor"
+      },
+      "very_low_limit": {
+        "name": "Limite muito baixo"
+      },
+      "low_limit": {
+        "name": "Limite baixo"
+      },
+      "high_limit": {
+        "name": "Limite alto"
+      },
+      "very_high_limit": {
+        "name": "Limite muito alto"
+      }
+    },
+    "binary_sensor": {
+      "in_range": {
+        "name": "No alvo"
+      },
+      "alerts_paused": {
+        "name": "Alertas em pausa"
+      }
+    }
+  },
+  "issues": {
+    "premium_required": {
+      "title": "Requer Sugar Sense Premium",
+      "description": "A conta {account} está conectada, mas mostrar a glicose no Home Assistant faz parte do Sugar Sense Premium. Ative o Premium no app Sugar Sense e as leituras aparecem aqui sozinhas em poucos minutos."
+    },
+    "no_source": {
+      "title": "Ainda sem fonte de glicose no Sugar Sense",
+      "description": "A conta {account} está conectada, mas ainda não tem fonte de glicose. Abra o app Sugar Sense e conecte seu sensor. As leituras aparecem aqui sozinhas."
+    },
+    "follower_only": {
+      "title": "Esta conta Sugar Sense segue outra pessoa",
+      "description": "A conta {account} está conectada, mas não tem glicose própria: segue outra pessoa. Esta versão mostra apenas as leituras da própria conta conectada. Conecte a conta da pessoa que usa o sensor."
+    }
+  }
+}

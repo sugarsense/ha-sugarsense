@@ -1,0 +1,109 @@
+{
+  "config": {
+    "step": {
+      "pair": {
+        "title": "Sugar Senseに接続",
+        "description": "スマートフォンでQRコードをスキャンするか、**[{label}]({url})** を開いて次のコードを入力してください：\n\n## {code}\n\nSugar Senseアカウントでログインし、**接続**をタップしてください。その後、この画面で**送信**を押してください。\n\nHome Assistantは表示と自動化を行います。アラートの代わりになることはありません。アラートは引き続きスマートフォンに届きます。",
+        "data": {
+          "qr_code": "スキャンして接続"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Sugar Senseを再接続",
+        "description": "このHome AssistantはSugar Senseアカウントとの接続が解除されました。新しいコードで再接続してください。"
+      }
+    },
+    "progress": {
+      "waiting": "接続を待っています。\n\n**{label}**を開き、コード**{code}**を入力して**接続**をタップしてください。この画面は自動的に閉じます。"
+    },
+    "error": {
+      "code_expired": "そのコードは使用前に期限切れになりました。新しいコードはこちらです。",
+      "cannot_connect": "Sugar Senseに接続できませんでした。インターネット接続を確認して、再試行してください。",
+      "disabled": "Home Assistantの接続はSugar Sense側で一時停止中です。しばらくしてから再試行してください。",
+      "unknown": "予期しない問題が発生しました。再試行してください。"
+    },
+    "abort": {
+      "already_configured": "このSugar SenseアカウントはこのHome Assistantにすでに接続されています。",
+      "cannot_connect": "Sugar Senseに接続できませんでした。インターネット接続を確認して、再試行してください。",
+      "disabled": "Home Assistantの接続はSugar Sense側で一時停止中です。しばらくしてから再試行してください。",
+      "reauth_successful": "Sugar Senseに再接続しました。",
+      "wrong_account": "別のSugar Senseアカウントでログインしました。以前に接続していたアカウントで再接続するか、この統合を削除してからもう一度追加してください。"
+    }
+  },
+  "entity": {
+    "sensor": {
+      "glucose": {
+        "name": "測定値"
+      },
+      "trend": {
+        "name": "トレンド",
+        "state": {
+          "falling_fast": "急低下中",
+          "falling": "低下中",
+          "steady": "安定",
+          "rising": "上昇中",
+          "rising_fast": "急上昇中"
+        }
+      },
+      "change": {
+        "name": "変化"
+      },
+      "zone": {
+        "name": "ゾーン",
+        "state": {
+          "very_low": "非常に低い",
+          "low": "低い",
+          "in_range": "範囲内",
+          "high": "高い",
+          "very_high": "非常に高い"
+        }
+      },
+      "last_reading": {
+        "name": "最終測定値"
+      },
+      "time_in_range_today": {
+        "name": "今日の目標範囲内時間"
+      },
+      "sensor_day": {
+        "name": "センサー使用日数"
+      },
+      "sensor_end": {
+        "name": "センサー終了日時"
+      },
+      "very_low_limit": {
+        "name": "非常に低い値のしきい値"
+      },
+      "low_limit": {
+        "name": "低値のしきい値"
+      },
+      "high_limit": {
+        "name": "高値のしきい値"
+      },
+      "very_high_limit": {
+        "name": "非常に高い値のしきい値"
+      }
+    },
+    "binary_sensor": {
+      "in_range": {
+        "name": "範囲内"
+      },
+      "alerts_paused": {
+        "name": "アラート一時停止中"
+      }
+    }
+  },
+  "issues": {
+    "premium_required": {
+      "title": "Sugar Sense Premiumが必要",
+      "description": "{account}は接続されていますが、Home Assistantでのグルコース値の表示はSugar Sense Premiumの機能です。Sugar SenseアプリでPremiumを開始すると、数分以内に測定値が自動的にここに表示されます。"
+    },
+    "no_source": {
+      "title": "Sugar Senseのグルコース取得元が未設定",
+      "description": "{account}は接続されていますが、このアカウントにはまだグルコース取得元がありません。Sugar Senseアプリを開いてセンサーを接続してください。測定値は自動的にここに表示されます。"
+    },
+    "follower_only": {
+      "title": "このSugar Senseアカウントは他の人をフォロー中",
+      "description": "{account}は接続されていますが、他の人をフォローするアカウントのため、自身のグルコース値はありません。このバージョンでは、接続したアカウント自身の測定値のみを表示します。センサーを装着している人のアカウントを接続してください。"
+    }
+  }
+}

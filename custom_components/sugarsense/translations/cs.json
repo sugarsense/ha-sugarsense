@@ -1,0 +1,109 @@
+{
+  "config": {
+    "step": {
+      "pair": {
+        "title": "Připojit Sugar Sense",
+        "description": "Naskenujte QR kód telefonem nebo otevřete **[{label}]({url})** a zadejte tento kód:\n\n## {code}\n\nPřihlaste se svým účtem Sugar Sense a klepněte na **Připojit**. Potom zde stiskněte **Odeslat**.\n\nHome Assistant slouží k zobrazení a automatizaci. Vaše výstrahy nikdy nenahrazuje. Výstrahy zůstávají v telefonu.",
+        "data": {
+          "qr_code": "Pro připojení naskenujte"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Znovu připojit Sugar Sense",
+        "description": "Tento Home Assistant byl odpojen od vašeho účtu Sugar Sense. Připojte ho znovu pomocí nového kódu."
+      }
+    },
+    "progress": {
+      "waiting": "Čekáme na připojení.\n\nOtevřete **{label}**, zadejte kód **{code}** a klepněte na **Připojit**. Okno se zavře samo."
+    },
+    "error": {
+      "code_expired": "Kód vypršel dřív, než byl použit. Tady je nový.",
+      "cannot_connect": "Služba Sugar Sense není dostupná. Zkontrolujte připojení k internetu a zkuste to znovu.",
+      "disabled": "Připojení systému Home Assistant je na straně Sugar Sense pozastaveno. Zkuste to znovu později.",
+      "unknown": "Stalo se něco neočekávaného. Zkuste to znovu."
+    },
+    "abort": {
+      "already_configured": "Tento Home Assistant už je k tomuto účtu Sugar Sense připojen.",
+      "cannot_connect": "Služba Sugar Sense není dostupná. Zkontrolujte připojení k internetu a zkuste to znovu.",
+      "disabled": "Připojení systému Home Assistant je na straně Sugar Sense pozastaveno. Zkuste to znovu později.",
+      "reauth_successful": "Připojení k Sugar Sense je obnoveno.",
+      "wrong_account": "K přihlášení byl použit jiný účet Sugar Sense. Připojte znovu účet, který byl připojen dříve, nebo tuto integraci smažte a přidejte ji znovu."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "glucose": {
+        "name": "Glukóza"
+      },
+      "trend": {
+        "name": "Trend",
+        "state": {
+          "falling_fast": "Rychle klesá",
+          "falling": "Klesá",
+          "steady": "Stabilní",
+          "rising": "Stoupá",
+          "rising_fast": "Rychle stoupá"
+        }
+      },
+      "change": {
+        "name": "Změna"
+      },
+      "zone": {
+        "name": "Zóna",
+        "state": {
+          "very_low": "Velmi nízká",
+          "low": "Nízká",
+          "in_range": "V rozmezí",
+          "high": "Vysoká",
+          "very_high": "Velmi vysoká"
+        }
+      },
+      "last_reading": {
+        "name": "Poslední hodnota"
+      },
+      "time_in_range_today": {
+        "name": "Čas v rozmezí dnes"
+      },
+      "sensor_day": {
+        "name": "Den senzoru"
+      },
+      "sensor_end": {
+        "name": "Konec senzoru"
+      },
+      "very_low_limit": {
+        "name": "Limit velmi nízké"
+      },
+      "low_limit": {
+        "name": "Limit nízké"
+      },
+      "high_limit": {
+        "name": "Limit vysoké"
+      },
+      "very_high_limit": {
+        "name": "Limit velmi vysoké"
+      }
+    },
+    "binary_sensor": {
+      "in_range": {
+        "name": "V rozmezí"
+      },
+      "alerts_paused": {
+        "name": "Výstrahy pozastaveny"
+      }
+    }
+  },
+  "issues": {
+    "premium_required": {
+      "title": "Je potřeba Sugar Sense Premium",
+      "description": "Účet {account} je připojen, ale zobrazení glukózy v systému Home Assistant je součástí předplatného Sugar Sense Premium. Aktivujte si Premium v aplikaci Sugar Sense a hodnoty se tu během několika minut zobrazí samy."
+    },
+    "no_source": {
+      "title": "Sugar Sense zatím nemá žádný zdroj glukózy",
+      "description": "Účet {account} je připojen, ale zatím nemá žádný zdroj glukózy. Otevřete aplikaci Sugar Sense a připojte svůj senzor. Hodnoty se tu zobrazí samy."
+    },
+    "follower_only": {
+      "title": "Tento účet Sugar Sense sleduje jinou osobu",
+      "description": "Účet {account} je připojen, ale nemá vlastní hodnoty glukózy: sleduje jinou osobu. Tato verze zobrazuje jen vlastní hodnoty připojeného účtu. Připojte účet osoby, která nosí senzor."
+    }
+  }
+}

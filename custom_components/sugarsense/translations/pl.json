@@ -1,0 +1,109 @@
+{
+  "config": {
+    "step": {
+      "pair": {
+        "title": "Połącz z Sugar Sense",
+        "description": "Zeskanuj kod QR telefonem albo otwórz **[{label}]({url})** i wpisz ten kod:\n\n## {code}\n\nZaloguj się na swoje konto Sugar Sense i stuknij **Połącz**. Następnie naciśnij tutaj **Zatwierdź**.\n\nHome Assistant wyświetla dane i uruchamia automatyzacje. Nigdy nie zastępuje Twoich alertów. Alerty pozostają na Twoim telefonie.",
+        "data": {
+          "qr_code": "Zeskanuj, aby połączyć"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Połącz ponownie z Sugar Sense",
+        "description": "Ten system Home Assistant odłączono od Twojego konta Sugar Sense. Połącz go ponownie za pomocą nowego kodu."
+      }
+    },
+    "progress": {
+      "waiting": "Czekamy, aż się połączysz.\n\nOtwórz **{label}**, wpisz kod **{code}** i stuknij **Połącz**. To okno zamknie się samo."
+    },
+    "error": {
+      "code_expired": "Ten kod wygasł, zanim został użyty. Oto nowy.",
+      "cannot_connect": "Nie udało się połączyć z Sugar Sense. Sprawdź połączenie z internetem i spróbuj ponownie.",
+      "disabled": "Łączenie z Home Assistant jest wstrzymane po stronie Sugar Sense. Spróbuj ponownie później.",
+      "unknown": "Wystąpił nieoczekiwany problem. Spróbuj ponownie."
+    },
+    "abort": {
+      "already_configured": "To konto Sugar Sense jest już połączone z tym systemem Home Assistant.",
+      "cannot_connect": "Nie udało się połączyć z Sugar Sense. Sprawdź połączenie z internetem i spróbuj ponownie.",
+      "disabled": "Łączenie z Home Assistant jest wstrzymane po stronie Sugar Sense. Spróbuj ponownie później.",
+      "reauth_successful": "Ponownie połączono z Sugar Sense.",
+      "wrong_account": "Zalogowano się na inne konto Sugar Sense. Połącz ponownie konto, które było połączone wcześniej, albo usuń tę integrację i dodaj ją jeszcze raz."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "glucose": {
+        "name": "Glukoza"
+      },
+      "trend": {
+        "name": "Trend",
+        "state": {
+          "falling_fast": "Szybko spada",
+          "falling": "Spada",
+          "steady": "Stabilna",
+          "rising": "Rośnie",
+          "rising_fast": "Szybko rośnie"
+        }
+      },
+      "change": {
+        "name": "Zmiana"
+      },
+      "zone": {
+        "name": "Strefa",
+        "state": {
+          "very_low": "Bardzo niska",
+          "low": "Niska",
+          "in_range": "W zakresie",
+          "high": "Wysoka",
+          "very_high": "Bardzo wysoka"
+        }
+      },
+      "last_reading": {
+        "name": "Ostatni odczyt"
+      },
+      "time_in_range_today": {
+        "name": "Czas w zakresie dziś"
+      },
+      "sensor_day": {
+        "name": "Dzień sensora"
+      },
+      "sensor_end": {
+        "name": "Sensor wygasa"
+      },
+      "very_low_limit": {
+        "name": "Próg bardzo niskiej"
+      },
+      "low_limit": {
+        "name": "Próg niskiej"
+      },
+      "high_limit": {
+        "name": "Próg wysokiej"
+      },
+      "very_high_limit": {
+        "name": "Próg bardzo wysokiej"
+      }
+    },
+    "binary_sensor": {
+      "in_range": {
+        "name": "W zakresie"
+      },
+      "alerts_paused": {
+        "name": "Alerty wstrzymane"
+      }
+    }
+  },
+  "issues": {
+    "premium_required": {
+      "title": "Potrzebujesz Sugar Sense Premium",
+      "description": "Konto {account} jest połączone, ale wyświetlanie glukozy w Home Assistant to funkcja Sugar Sense Premium. Przejdź na Premium w aplikacji Sugar Sense, a odczyty pojawią się tutaj same w ciągu kilku minut."
+    },
+    "no_source": {
+      "title": "Na razie brak źródła glukozy w Sugar Sense",
+      "description": "Konto {account} jest połączone, ale nie ma jeszcze źródła glukozy. Otwórz aplikację Sugar Sense i połącz swój sensor. Odczyty pojawią się tutaj same."
+    },
+    "follower_only": {
+      "title": "To konto Sugar Sense obserwuje inną osobę",
+      "description": "Konto {account} jest połączone, ale nie ma własnych odczytów glukozy: obserwuje inną osobę. Ta wersja pokazuje tylko własne odczyty połączonego konta. Połącz konto osoby, która nosi sensor."
+    }
+  }
+}
