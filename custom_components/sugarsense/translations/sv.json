@@ -1,0 +1,109 @@
+{
+  "config": {
+    "step": {
+      "pair": {
+        "title": "Anslut Sugar Sense",
+        "description": "Skanna QR-koden med telefonen, eller öppna **[{label}]({url})** och ange den här koden:\n\n## {code}\n\nLogga in med ditt Sugar Sense-konto och tryck på **Anslut**. Tryck sedan på **Skicka** här.\n\nHome Assistant visar och automatiserar. Den ersätter aldrig dina larm. Larmen kommer till din telefon.",
+        "data": {
+          "qr_code": "Skanna för att ansluta"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Anslut Sugar Sense igen",
+        "description": "Den här Home Assistant har kopplats bort från ditt Sugar Sense-konto. Anslut den igen med en ny kod."
+      }
+    },
+    "progress": {
+      "waiting": "Väntar på att du ansluter.\n\nÖppna **{label}**, ange koden **{code}** och tryck på **Anslut**. Fönstret stängs automatiskt."
+    },
+    "error": {
+      "code_expired": "Koden gick ut innan den användes. Här är en ny.",
+      "cannot_connect": "Kunde inte nå Sugar Sense. Kontrollera internetanslutningen och försök igen.",
+      "disabled": "Sugar Sense har pausat anslutning av Home Assistant. Försök igen senare.",
+      "unknown": "Något oväntat hände. Försök igen."
+    },
+    "abort": {
+      "already_configured": "Det här Sugar Sense-kontot är redan anslutet till den här Home Assistant.",
+      "cannot_connect": "Kunde inte nå Sugar Sense. Kontrollera internetanslutningen och försök igen.",
+      "disabled": "Sugar Sense har pausat anslutning av Home Assistant. Försök igen senare.",
+      "reauth_successful": "Sugar Sense är ansluten igen.",
+      "wrong_account": "Du loggade in med ett annat Sugar Sense-konto. Anslut igen med kontot som var anslutet tidigare, eller ta bort den här integrationen och lägg till den igen."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "glucose": {
+        "name": "Glukos"
+      },
+      "trend": {
+        "name": "Trend",
+        "state": {
+          "falling_fast": "Sjunker snabbt",
+          "falling": "Sjunker",
+          "steady": "Stabilt",
+          "rising": "Stiger",
+          "rising_fast": "Stiger snabbt"
+        }
+      },
+      "change": {
+        "name": "Förändring"
+      },
+      "zone": {
+        "name": "Zon",
+        "state": {
+          "very_low": "Mycket lågt",
+          "low": "Lågt",
+          "in_range": "I målområdet",
+          "high": "Högt",
+          "very_high": "Mycket högt"
+        }
+      },
+      "last_reading": {
+        "name": "Senaste värde"
+      },
+      "time_in_range_today": {
+        "name": "Tid i målområdet i dag"
+      },
+      "sensor_day": {
+        "name": "Sensordag"
+      },
+      "sensor_end": {
+        "name": "Sensorn går ut"
+      },
+      "very_low_limit": {
+        "name": "Gräns för mycket lågt"
+      },
+      "low_limit": {
+        "name": "Gräns för lågt"
+      },
+      "high_limit": {
+        "name": "Gräns för högt"
+      },
+      "very_high_limit": {
+        "name": "Gräns för mycket högt"
+      }
+    },
+    "binary_sensor": {
+      "in_range": {
+        "name": "I målområdet"
+      },
+      "alerts_paused": {
+        "name": "Larm pausade"
+      }
+    }
+  },
+  "issues": {
+    "premium_required": {
+      "title": "Sugar Sense Premium krävs",
+      "description": "Kontot {account} är anslutet, men att visa glukosvärden i Home Assistant ingår i Sugar Sense Premium. Starta Premium i appen Sugar Sense så dyker värdena upp här av sig själva inom några minuter."
+    },
+    "no_source": {
+      "title": "Ingen glukoskälla i Sugar Sense ännu",
+      "description": "Kontot {account} är anslutet, men det har ingen glukoskälla än. Öppna appen Sugar Sense och anslut din sensor. Värdena dyker upp här av sig själva."
+    },
+    "follower_only": {
+      "title": "Det här Sugar Sense-kontot följer någon annan",
+      "description": "Kontot {account} är anslutet, men det har inga egna glukosvärden: det följer en annan person. Den här versionen visar bara det anslutna kontots egna värden. Anslut kontot som tillhör den person som bär sensorn."
+    }
+  }
+}

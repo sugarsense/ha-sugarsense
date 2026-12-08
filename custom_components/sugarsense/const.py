@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 DOMAIN = "sugarsense"
-VERSION = "1.0.0"
+VERSION = "1.0.1"
 DEFAULT_TITLE = "Sugar Sense"
 
 API_BASE = "https://api.sugarsense.io/api/v1"

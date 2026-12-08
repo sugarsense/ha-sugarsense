@@ -1,0 +1,109 @@
+{
+  "config": {
+    "step": {
+      "pair": {
+        "title": "Tilslut Sugar Sense",
+        "description": "Scan QR-koden med din telefon, eller åbn **[{label}]({url})**, og indtast denne kode:\n\n## {code}\n\nLog ind med din Sugar Sense-konto, og tryk på **Tilslut**. Tryk derefter på **Indsend** her.\n\nHome Assistant viser og automatiserer. Den erstatter aldrig dine alarmer. Alarmer bliver på din telefon.",
+        "data": {
+          "qr_code": "Scan for at tilslutte"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Tilslut Sugar Sense igen",
+        "description": "Denne Home Assistant blev koblet fra din Sugar Sense-konto. Tilslut den igen med en ny kode."
+      }
+    },
+    "progress": {
+      "waiting": "Venter på, at du opretter forbindelse.\n\nÅbn **{label}**, indtast koden **{code}**, og tryk på **Tilslut**. Dette vindue lukker af sig selv."
+    },
+    "error": {
+      "code_expired": "Den kode udløb, før den blev brugt. Her er en ny.",
+      "cannot_connect": "Kunne ikke få forbindelse til Sugar Sense. Tjek internetforbindelsen, og prøv igen.",
+      "disabled": "Tilslutning af Home Assistant er sat på pause hos Sugar Sense. Prøv igen senere.",
+      "unknown": "Der skete noget uventet. Prøv igen."
+    },
+    "abort": {
+      "already_configured": "Denne Sugar Sense-konto er allerede forbundet med denne Home Assistant.",
+      "cannot_connect": "Kunne ikke få forbindelse til Sugar Sense. Tjek internetforbindelsen, og prøv igen.",
+      "disabled": "Tilslutning af Home Assistant er sat på pause hos Sugar Sense. Prøv igen senere.",
+      "reauth_successful": "Sugar Sense er forbundet igen.",
+      "wrong_account": "Du har logget ind med en anden Sugar Sense-konto. Tilslut igen med den konto, der var tilsluttet før, eller fjern denne integration, og tilføj den igen."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "glucose": {
+        "name": "Glukose"
+      },
+      "trend": {
+        "name": "Tendens",
+        "state": {
+          "falling_fast": "Falder hurtigt",
+          "falling": "Falder",
+          "steady": "Stabil",
+          "rising": "Stiger",
+          "rising_fast": "Stiger hurtigt"
+        }
+      },
+      "change": {
+        "name": "Ændring"
+      },
+      "zone": {
+        "name": "Zone",
+        "state": {
+          "very_low": "Meget lav",
+          "low": "Lav",
+          "in_range": "I målområdet",
+          "high": "Høj",
+          "very_high": "Meget høj"
+        }
+      },
+      "last_reading": {
+        "name": "Seneste måling"
+      },
+      "time_in_range_today": {
+        "name": "Tid i målområdet i dag"
+      },
+      "sensor_day": {
+        "name": "Sensordag"
+      },
+      "sensor_end": {
+        "name": "Sensor udløber"
+      },
+      "very_low_limit": {
+        "name": "Meget lav grænse"
+      },
+      "low_limit": {
+        "name": "Lav grænse"
+      },
+      "high_limit": {
+        "name": "Høj grænse"
+      },
+      "very_high_limit": {
+        "name": "Meget høj grænse"
+      }
+    },
+    "binary_sensor": {
+      "in_range": {
+        "name": "I målområdet"
+      },
+      "alerts_paused": {
+        "name": "Alarmer på pause"
+      }
+    }
+  },
+  "issues": {
+    "premium_required": {
+      "title": "Sugar Sense Premium kræves",
+      "description": "{account} er forbundet, men at vise glukose i Home Assistant er en del af Sugar Sense Premium. Start Premium i appen Sugar Sense, så vises målingerne her af sig selv inden for få minutter."
+    },
+    "no_source": {
+      "title": "Ingen glukosekilde i Sugar Sense endnu",
+      "description": "{account} er tilsluttet, men kontoen har ingen glukosekilde endnu. Åbn appen Sugar Sense, og tilslut din sensor. Målingerne vises her af sig selv."
+    },
+    "follower_only": {
+      "title": "Denne Sugar Sense-konto følger en anden person",
+      "description": "{account} er tilsluttet, men har ingen egen glukose: kontoen følger en anden person. Denne version viser kun den tilsluttede kontos egne målinger. Tilslut kontoen for den person, der bærer sensoren."
+    }
+  }
+}

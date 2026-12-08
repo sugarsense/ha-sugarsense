@@ -1,0 +1,109 @@
+{
+  "config": {
+    "step": {
+      "pair": {
+        "title": "Koble til Sugar Sense",
+        "description": "Skann QR-koden med telefonen din, eller åpne **[{label}]({url})** og skriv inn denne koden:\n\n## {code}\n\nLogg på med Sugar Sense-kontoen din og trykk på **Koble til**. Trykk deretter på **Send inn** her.\n\nHome Assistant viser og automatiserer. Det erstatter aldri alarmene dine. Alarmene forblir på telefonen din.",
+        "data": {
+          "qr_code": "Skann for å koble til"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Koble til Sugar Sense på nytt",
+        "description": "Dette Home Assistant ble koblet fra Sugar Sense-kontoen din. Koble det til igjen med en ny kode."
+      }
+    },
+    "progress": {
+      "waiting": "Venter på at du kobler til.\n\nÅpne **{label}**, skriv inn koden **{code}** og trykk på **Koble til**. Dette vinduet lukkes av seg selv."
+    },
+    "error": {
+      "code_expired": "Koden utløp før den ble brukt. Her er en ny.",
+      "cannot_connect": "Fikk ikke kontakt med Sugar Sense. Sjekk internettilkoblingen og prøv igjen.",
+      "disabled": "Tilkobling av Home Assistant er satt på pause hos Sugar Sense. Prøv igjen senere.",
+      "unknown": "Noe uventet skjedde. Prøv igjen."
+    },
+    "abort": {
+      "already_configured": "Denne Sugar Sense-kontoen er allerede koblet til dette Home Assistant.",
+      "cannot_connect": "Fikk ikke kontakt med Sugar Sense. Sjekk internettilkoblingen og prøv igjen.",
+      "disabled": "Tilkobling av Home Assistant er satt på pause hos Sugar Sense. Prøv igjen senere.",
+      "reauth_successful": "Sugar Sense er koblet til igjen.",
+      "wrong_account": "Du logget på med en annen Sugar Sense-konto. Koble til på nytt med kontoen som var koblet til før, eller fjern denne integrasjonen og legg den til igjen."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "glucose": {
+        "name": "Glukose"
+      },
+      "trend": {
+        "name": "Trend",
+        "state": {
+          "falling_fast": "Synker raskt",
+          "falling": "Synker",
+          "steady": "Stabil",
+          "rising": "Stiger",
+          "rising_fast": "Stiger raskt"
+        }
+      },
+      "change": {
+        "name": "Endring"
+      },
+      "zone": {
+        "name": "Sone",
+        "state": {
+          "very_low": "Svært lav",
+          "low": "Lav",
+          "in_range": "I målområdet",
+          "high": "Høy",
+          "very_high": "Svært høy"
+        }
+      },
+      "last_reading": {
+        "name": "Siste måling"
+      },
+      "time_in_range_today": {
+        "name": "Tid i målområdet i dag"
+      },
+      "sensor_day": {
+        "name": "Sensordag"
+      },
+      "sensor_end": {
+        "name": "Sensorslutt"
+      },
+      "very_low_limit": {
+        "name": "Grense for svært lav"
+      },
+      "low_limit": {
+        "name": "Grense for lav"
+      },
+      "high_limit": {
+        "name": "Grense for høy"
+      },
+      "very_high_limit": {
+        "name": "Grense for svært høy"
+      }
+    },
+    "binary_sensor": {
+      "in_range": {
+        "name": "I målområdet"
+      },
+      "alerts_paused": {
+        "name": "Alarmer på pause"
+      }
+    }
+  },
+  "issues": {
+    "premium_required": {
+      "title": "Sugar Sense Premium kreves",
+      "description": "{account} er koblet til, men å vise glukose i Home Assistant er en del av Sugar Sense Premium. Start Premium i Sugar Sense-appen, så dukker målingene opp her av seg selv i løpet av noen minutter."
+    },
+    "no_source": {
+      "title": "Ingen glukosekilde i Sugar Sense ennå",
+      "description": "{account} er koblet til, men kontoen har ingen glukosekilde ennå. Åpne Sugar Sense-appen og koble til sensoren din. Målingene vises her av seg selv."
+    },
+    "follower_only": {
+      "title": "Denne Sugar Sense-kontoen følger noen andre",
+      "description": "{account} er koblet til, men har ingen egen glukose: Kontoen følger en annen person. Denne versjonen viser bare den tilkoblede kontoens egne målinger. Koble til kontoen til personen som har på seg sensoren."
+    }
+  }
+}

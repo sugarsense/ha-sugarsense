@@ -75,7 +75,7 @@ async def test_poll_tells_the_server_what_is_connecting_without_the_installation
     from homeassistant.helpers import instance_id
     assert await instance_id.async_get(hass) not in body["deviceId"]
     assert body["label"]
-    assert body["integrationVersion"] == "1.0.0"
+    assert body["integrationVersion"] == "1.0.1"
 
 
 async def test_an_expired_code_shows_a_new_one(hass: HomeAssistant, aioclient_mock) -> None:
