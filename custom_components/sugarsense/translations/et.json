@@ -3,7 +3,7 @@
     "step": {
       "pair": {
         "title": "Ühenda Sugar Sense",
-        "description": "Skanni QR-kood telefoniga või ava **[{label}]({url})** ja sisesta see kood:\n\n## {code}\n\nLogi sisse oma Sugar Sense kontoga ja puuduta **Connect**. Seejärel vajuta siin **Esita**.\n\nHome Assistant näitab ja automatiseerib. See ei asenda kunagi sinu hoiatusi. Hoiatused jäävad telefoni.",
+        "description": "Skanni QR-kood telefoniga või ava **[{label}]({url})** ja sisesta see kood:\n\n## {code}\n\nLogi sisse oma Sugar Sense kontoga ja puuduta nuppu **Ühenda**. Seejärel vajuta siin **Esita**.\n\nHome Assistant näitab ja automatiseerib. See ei asenda kunagi sinu hoiatusi. Hoiatused jäävad telefoni.",
         "data": {
           "qr_code": "Skanni ühendamiseks"
         }
@@ -14,7 +14,7 @@
       }
     },
     "progress": {
-      "waiting": "Ootame sinu ühendust.\n\nAva **{label}**, sisesta kood **{code}** ja puuduta **Connect**. See aken sulgub ise."
+      "waiting": "Ootame sinu ühendust.\n\nAva **{label}**, sisesta kood **{code}** ja puuduta nuppu **Ühenda**. See aken sulgub ise."
     },
     "error": {
       "code_expired": "See kood aegus enne kasutamist. Siin on uus.",

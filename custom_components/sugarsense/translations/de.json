@@ -3,7 +3,7 @@
     "step": {
       "pair": {
         "title": "Sugar Sense verbinden",
-        "description": "Scanne den QR-Code mit deinem Handy oder öffne **[{label}]({url})** und gib diesen Code ein:\n\n## {code}\n\nMelde dich mit deinem Sugar Sense Konto an und tippe auf **Connect**. Drücke danach hier auf **Absenden**.\n\nHome Assistant zeigt an und automatisiert. Es ersetzt nie deine Alarme. Alarme bleiben auf deinem Handy.",
+        "description": "Scanne den QR-Code mit deinem Handy oder öffne **[{label}]({url})** und gib diesen Code ein:\n\n## {code}\n\nMelde dich mit deinem Sugar Sense Konto an und tippe auf **Verbinden**. Drücke danach hier auf **Absenden**.\n\nHome Assistant zeigt an und automatisiert. Es ersetzt nie deine Alarme. Alarme bleiben auf deinem Handy.",
         "data": {
           "qr_code": "Zum Verbinden scannen"
         }
@@ -14,7 +14,7 @@
       }
     },
     "progress": {
-      "waiting": "Warte auf deine Verbindung.\n\nÖffne **{label}**, gib den Code **{code}** ein und tippe auf **Connect**. Dieses Fenster schließt sich von selbst."
+      "waiting": "Warte auf deine Verbindung.\n\nÖffne **{label}**, gib den Code **{code}** ein und tippe auf **Verbinden**. Dieses Fenster schließt sich von selbst."
     },
     "error": {
       "code_expired": "Dieser Code ist abgelaufen, bevor er benutzt wurde. Hier ist ein neuer.",

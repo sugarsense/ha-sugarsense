@@ -3,7 +3,7 @@
     "step": {
       "pair": {
         "title": "Conectar Sugar Sense",
-        "description": "Escanea el código QR con tu teléfono, o abre **[{label}]({url})** e introduce este código:\n\n## {code}\n\nInicia sesión con tu cuenta de Sugar Sense y toca **Connect**. Después pulsa **Enviar** aquí.\n\nHome Assistant muestra y automatiza. Nunca sustituye tus alertas. Las alertas siguen en tu teléfono.",
+        "description": "Escanea el código QR con tu teléfono, o abre **[{label}]({url})** e introduce este código:\n\n## {code}\n\nInicia sesión con tu cuenta de Sugar Sense y toca **Conectar**. Después pulsa **Enviar** aquí.\n\nHome Assistant muestra y automatiza. Nunca sustituye tus alertas. Las alertas siguen en tu teléfono.",
         "data": {
           "qr_code": "Escanea para conectar"
         }
@@ -14,7 +14,7 @@
       }
     },
     "progress": {
-      "waiting": "Esperando a que te conectes.\n\nAbre **{label}**, introduce el código **{code}** y toca **Connect**. Esta ventana se cierra sola."
+      "waiting": "Esperando a que te conectes.\n\nAbre **{label}**, introduce el código **{code}** y toca **Conectar**. Esta ventana se cierra sola."
     },
     "error": {
       "code_expired": "Ese código caducó antes de usarse. Aquí tienes uno nuevo.",
