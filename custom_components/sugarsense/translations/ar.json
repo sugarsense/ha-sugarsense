@@ -1,0 +1,109 @@
+{
+  "config": {
+    "step": {
+      "pair": {
+        "title": "ربط Sugar Sense",
+        "description": "امسح رمز QR بهاتفك، أو افتح **[⁨{label}⁩]({url})** وأدخل هذا الرمز:\n\n## {code}\n\nسجّل الدخول بحساب Sugar Sense لديك واضغط على **ربط**. ثم اضغط على **إرسال** هنا.\n\nيتولى Home Assistant العرض والأتمتة. ولا يحل أبدًا محل تنبيهاتك. تبقى التنبيهات على هاتفك.",
+        "data": {
+          "qr_code": "مسح الرمز للربط"
+        }
+      },
+      "reauth_confirm": {
+        "title": "إعادة ربط Sugar Sense",
+        "description": "تم إلغاء ربط نظام Home Assistant هذا من حسابك في Sugar Sense. يمكنك ربطه مجددًا باستخدام رمز جديد."
+      }
+    },
+    "progress": {
+      "waiting": "بانتظار الربط.\n\nافتح **⁨{label}⁩**، وأدخل الرمز **{code}**، ثم اضغط على **ربط**. تغلق هذه النافذة تلقائيًا."
+    },
+    "error": {
+      "code_expired": "انتهت صلاحية هذا الرمز قبل استخدامه. إليك رمزًا جديدًا.",
+      "cannot_connect": "تعذّر الوصول إلى Sugar Sense. تحقق من الاتصال بالإنترنت وأعد المحاولة.",
+      "disabled": "ربط Home Assistant متوقف مؤقتًا من جانب Sugar Sense. أعد المحاولة لاحقًا.",
+      "unknown": "حدث خطأ غير متوقع. أعد المحاولة."
+    },
+    "abort": {
+      "already_configured": "حساب Sugar Sense هذا مرتبط بالفعل بنظام Home Assistant هذا.",
+      "cannot_connect": "تعذّر الوصول إلى Sugar Sense. تحقق من الاتصال بالإنترنت وأعد المحاولة.",
+      "disabled": "ربط Home Assistant متوقف مؤقتًا من جانب Sugar Sense. أعد المحاولة لاحقًا.",
+      "reauth_successful": "تم ربط Sugar Sense من جديد.",
+      "wrong_account": "سجّلت الدخول بحساب Sugar Sense مختلف. أعد الربط بالحساب الذي كان مرتبطًا من قبل، أو أزل هذا التكامل ثم أضفه من جديد."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "glucose": {
+        "name": "جلوكوز"
+      },
+      "trend": {
+        "name": "الاتجاه",
+        "state": {
+          "falling_fast": "ينخفض بسرعة",
+          "falling": "ينخفض",
+          "steady": "ثابت",
+          "rising": "يرتفع",
+          "rising_fast": "يرتفع بسرعة"
+        }
+      },
+      "change": {
+        "name": "التغيّر"
+      },
+      "zone": {
+        "name": "المنطقة",
+        "state": {
+          "very_low": "منخفض جدًا",
+          "low": "منخفض",
+          "in_range": "في النطاق",
+          "high": "مرتفع",
+          "very_high": "مرتفع جدًا"
+        }
+      },
+      "last_reading": {
+        "name": "آخر قراءة"
+      },
+      "time_in_range_today": {
+        "name": "الوقت في النطاق اليوم"
+      },
+      "sensor_day": {
+        "name": "يوم المستشعر"
+      },
+      "sensor_end": {
+        "name": "انتهاء المستشعر"
+      },
+      "very_low_limit": {
+        "name": "الحد المنخفض جدًا"
+      },
+      "low_limit": {
+        "name": "الحد المنخفض"
+      },
+      "high_limit": {
+        "name": "الحد المرتفع"
+      },
+      "very_high_limit": {
+        "name": "الحد المرتفع جدًا"
+      }
+    },
+    "binary_sensor": {
+      "in_range": {
+        "name": "في النطاق"
+      },
+      "alerts_paused": {
+        "name": "إيقاف مؤقت للتنبيهات"
+      }
+    }
+  },
+  "issues": {
+    "premium_required": {
+      "title": "يلزم اشتراك Sugar Sense Premium",
+      "description": "الحساب ⁨{account}⁩ مرتبط، لكن عرض الجلوكوز في Home Assistant جزء من اشتراك Sugar Sense Premium. بعد بدء اشتراك Premium في تطبيق Sugar Sense، تظهر القراءات هنا تلقائيًا خلال بضع دقائق."
+    },
+    "no_source": {
+      "title": "لا يوجد مصدر قراءات في Sugar Sense بعد",
+      "description": "تم ربط ⁨{account}⁩، لكن لا يوجد مصدر قراءات لهذا الحساب بعد. افتح تطبيق Sugar Sense واربط مستشعرك. ستظهر القراءات هنا من تلقاء نفسها."
+    },
+    "follower_only": {
+      "title": "يتابع حساب Sugar Sense هذا شخصًا آخر",
+      "description": "تم ربط ⁨{account}⁩، لكن ليست لهذا الحساب قراءات جلوكوز خاصة به: فهو يتابع شخصًا آخر. لا يعرض هذا الإصدار سوى قراءات الحساب المرتبط نفسه. اربط حساب الشخص الذي يضع المستشعر."
+    }
+  }
+}

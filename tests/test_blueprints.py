@@ -126,6 +126,63 @@ async def test_announce_low_speaks_once_on_entering_low(hass: HomeAssistant) -> 
     assert len(speak) == 2
 
 
+# What the speaker says for 3.6 mmol/L falling fast, whole, in every language offered.
+SPOKEN = {
+    "en": "Glucose is 3.6 and falling fast.",
+    "ar": "الجلوكوز عند 3 فاصلة 6 وهو ينخفض بسرعة.",
+    "cs": "Glukóza je 3,6 a rychle klesá.",
+    "da": "Glukosen er 3,6 og falder hurtigt.",
+    "de": "Die Glukose liegt bei 3,6 und fällt schnell.",
+    "et": "Glükoos on 3,6 ja langeb kiiresti.",
+    "es": "La glucosa está en 3,6 y bajando rápido.",
+    "fr": "Le glucose est à 3,6, en baisse rapide.",
+    "it": "Il glucosio è a 3,6, in rapido calo.",
+    "nl": "De glucose is 3,6 en daalt snel.",
+    "nb": "Glukosen er 3,6 og synker raskt.",
+    "pl": "Glukoza wynosi 3,6 i szybko spada.",
+    "pt-BR": "A glicose está em 3,6 e caindo rápido.",
+    "pt-PT": "A glicose está em 3,6 e a descer rápido.",
+    "fi": "Glukoosi on 3,6 ja laskee nopeasti.",
+    "sv": "Glukosvärdet är 3,6 och sjunker snabbt.",
+    "ka": "გლუკოზა არის 3,6 და სწრაფად ეცემა.",
+    "ja": "グルコース値は3.6で、急低下中です。",
+}
+
+
+def _announce_blueprint() -> dict:
+    return yaml_util.load_yaml_dict(str(FOLDER / "sugarsense" / "announce_low.yaml"))
+
+
+def test_announce_low_offers_every_language_of_the_integration() -> None:
+    data = _announce_blueprint()
+    select = data["blueprint"]["input"]["language"]
+    offered = [option["value"] for option in select["selector"]["select"]["options"]]
+    translations = Path(__file__).parents[1] / "custom_components" / "sugarsense" / "translations"
+    shipped = {"pt-PT" if p.stem == "pt" else p.stem for p in translations.glob("*.json")}
+    assert set(offered) == shipped == set(SPOKEN)
+    assert len(offered) == len(set(offered))
+    # An automation made before the choice existed keeps its English sentence.
+    assert select["default"] == "en"
+    sentences = data["variables"]["sentences"]
+    assert list(sentences) == offered
+    for language, words in sentences.items():
+        assert words["say"].count("[value]") == words["say"].count("[trend]") == 1, language
+        trends = [words[key] for key in ("falling_fast", "falling", "steady", "rising", "rising_fast")]
+        assert len(set(trends)) == 5 and all(trends), language
+
+
+@pytest.mark.parametrize("language", SPOKEN)
+async def test_announce_low_speaks_the_chosen_language(hass: HomeAssistant, language: str) -> None:
+    speak = async_mock_service(hass, "tts", "speak")
+    hass.states.async_set(ZONE, "in_range")
+    hass.states.async_set(GLUCOSE, "3.6")
+    hass.states.async_set(TREND, "falling_fast")
+    await _automation(hass, "announce_low.yaml", _announce_inputs(language=language))
+    hass.states.async_set(ZONE, "low")
+    await hass.async_block_till_done()
+    assert [call.data["message"] for call in speak] == [SPOKEN[language]]
+
+
 @pytest.mark.parametrize(
     ("clock", "spoken"),
     [("23:30:00", 0), ("03:00:00", 0), ("06:59:59", 0), ("07:00:00", 1), ("12:00:00", 1), ("21:59:59", 1)],

@@ -56,6 +56,10 @@ a minute.
 To disconnect, delete the integration in Home Assistant. You can also disconnect a Home Assistant you
 no longer have from the list on `app.sugarsense.io/ha`.
 
+The integration follows the language of your Home Assistant: English, Arabic, Czech, Danish, Dutch,
+Estonian, Finnish, French, Georgian, German, Italian, Japanese, Norwegian, Polish, Portuguese (Brazil
+and Portugal), Spanish and Swedish.
+
 ## Sensors
 
 | Sensor | What it is |
@@ -89,8 +93,13 @@ light or speaker, done.
 | Blueprint | What it does | Import |
 |---|---|---|
 | Light color follows my glucose zone | Red when low, green in range, amber when high. | [![Import](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fgithub.com%2Fsugarsense%2Fha-sugarsense%2Fblob%2Fmain%2Fblueprints%2Fautomation%2Fsugarsense%2Fzone_light.yaml) |
-| Say it on a speaker when glucose goes low | One sentence, once per low, with quiet hours. | [![Import](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fgithub.com%2Fsugarsense%2Fha-sugarsense%2Fblob%2Fmain%2Fblueprints%2Fautomation%2Fsugarsense%2Fannounce_low.yaml) |
+| Say it on a speaker when glucose goes low | One sentence, once per low, in the language your speaker speaks, with quiet hours. | [![Import](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fgithub.com%2Fsugarsense%2Fha-sugarsense%2Fblob%2Fmain%2Fblueprints%2Fautomation%2Fsugarsense%2Fannounce_low.yaml) |
 | Night light when out of range | A dim light at night while you are out of range, off when you are back. | [![Import](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fgithub.com%2Fsugarsense%2Fha-sugarsense%2Fblob%2Fmain%2Fblueprints%2Fautomation%2Fsugarsense%2Fnight_light.yaml) |
+
+The spoken sentence comes in eighteen languages: choose yours under **Language of the sentence**. A
+blueprint you imported earlier does not update by itself. Open **Settings > Automations & scenes >
+Blueprints**, choose **Re-import blueprint** in its menu, then pick the language in your automation.
+Until you do, it keeps speaking English.
 
 ## A dashboard card
 
@@ -134,7 +143,7 @@ a new code.
 - What Home Assistant sends: its clock offset (to know when your day starts), its version and this
   integration's version, the name you gave your home, and a random-looking name for this
   installation that is derived from, but is not, its Home Assistant id.
-- Diagnostics downloads contain no token and no name.
+- Diagnostics downloads contain no token, no name and no glucose value.
 
 ## What it is not
 

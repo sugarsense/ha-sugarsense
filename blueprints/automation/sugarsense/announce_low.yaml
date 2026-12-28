@@ -2,8 +2,8 @@ blueprint:
   name: "Sugar Sense: say it on a speaker when glucose goes low"
   description: >-
     Speaks one sentence on a speaker when your glucose enters the low or the
-    very low zone, for example "Glucose is 68 and falling." It can stay quiet
-    during hours you choose.
+    very low zone, for example "Glucose is 68 and falling." Eighteen languages:
+    pick the one your voice speaks. It can stay quiet during hours you choose.
 
 
     This is a convenience, never an alert. It needs your home network, your
@@ -41,6 +41,50 @@ blueprint:
         entity:
           filter:
             - domain: tts
+    language:
+      name: Language of the sentence
+      description: Pick the language the voice above speaks.
+      default: "en"
+      selector:
+        select:
+          mode: dropdown
+          options:
+            - label: "English"
+              value: "en"
+            - label: "العربية"
+              value: "ar"
+            - label: "Čeština"
+              value: "cs"
+            - label: "Dansk"
+              value: "da"
+            - label: "Deutsch"
+              value: "de"
+            - label: "Eesti"
+              value: "et"
+            - label: "Español"
+              value: "es"
+            - label: "Français"
+              value: "fr"
+            - label: "Italiano"
+              value: "it"
+            - label: "Nederlands"
+              value: "nl"
+            - label: "Norsk bokmål"
+              value: "nb"
+            - label: "Polski"
+              value: "pl"
+            - label: "Português (Brasil)"
+              value: "pt-BR"
+            - label: "Português (Portugal)"
+              value: "pt-PT"
+            - label: "Suomi"
+              value: "fi"
+            - label: "Svenska"
+              value: "sv"
+            - label: "ქართული"
+              value: "ka"
+            - label: "日本語"
+              value: "ja"
     speaker:
       name: Speaker
       selector:
@@ -74,12 +118,154 @@ variables:
   trend_sensor: !input trend_sensor
   quiet_from: !input quiet_from
   quiet_until: !input quiet_until
-  trend_words:
-    falling_fast: falling fast
-    falling: falling
-    steady: steady
-    rising: rising
-    rising_fast: rising fast
+  language: !input language
+  # One sentence per language. "decimal" is how the voice of that language reads
+  # the point of a mmol/L value: a comma in most, the word for it in Arabic.
+  sentences:
+    "en":
+      say: "Glucose is [value] and [trend]."
+      decimal: "."
+      falling_fast: "falling fast"
+      falling: "falling"
+      steady: "steady"
+      rising: "rising"
+      rising_fast: "rising fast"
+    "ar":
+      say: "الجلوكوز عند [value] وهو [trend]."
+      decimal: " فاصلة "
+      falling_fast: "ينخفض بسرعة"
+      falling: "ينخفض"
+      steady: "ثابت"
+      rising: "يرتفع"
+      rising_fast: "يرتفع بسرعة"
+    "cs":
+      say: "Glukóza je [value] a [trend]."
+      decimal: ","
+      falling_fast: "rychle klesá"
+      falling: "klesá"
+      steady: "je stabilní"
+      rising: "stoupá"
+      rising_fast: "rychle stoupá"
+    "da":
+      say: "Glukosen er [value] og [trend]."
+      decimal: ","
+      falling_fast: "falder hurtigt"
+      falling: "falder"
+      steady: "stabil"
+      rising: "stiger"
+      rising_fast: "stiger hurtigt"
+    "de":
+      say: "Die Glukose liegt bei [value] und [trend]."
+      decimal: ","
+      falling_fast: "fällt schnell"
+      falling: "fällt"
+      steady: "ist stabil"
+      rising: "steigt"
+      rising_fast: "steigt schnell"
+    "et":
+      say: "Glükoos on [value] ja [trend]."
+      decimal: ","
+      falling_fast: "langeb kiiresti"
+      falling: "langeb"
+      steady: "stabiilne"
+      rising: "tõuseb"
+      rising_fast: "tõuseb kiiresti"
+    "es":
+      say: "La glucosa está en [value] y [trend]."
+      decimal: ","
+      falling_fast: "bajando rápido"
+      falling: "bajando"
+      steady: "estable"
+      rising: "subiendo"
+      rising_fast: "subiendo rápido"
+    "fr":
+      say: "Le glucose est à [value], [trend]."
+      decimal: ","
+      falling_fast: "en baisse rapide"
+      falling: "en baisse"
+      steady: "stable"
+      rising: "en hausse"
+      rising_fast: "en hausse rapide"
+    "it":
+      say: "Il glucosio è a [value], [trend]."
+      decimal: ","
+      falling_fast: "in rapido calo"
+      falling: "in calo"
+      steady: "stabile"
+      rising: "in salita"
+      rising_fast: "in rapida salita"
+    "nl":
+      say: "De glucose is [value] en [trend]."
+      decimal: ","
+      falling_fast: "daalt snel"
+      falling: "daalt"
+      steady: "stabiel"
+      rising: "stijgt"
+      rising_fast: "stijgt snel"
+    "nb":
+      say: "Glukosen er [value] og [trend]."
+      decimal: ","
+      falling_fast: "synker raskt"
+      falling: "synker"
+      steady: "stabil"
+      rising: "stiger"
+      rising_fast: "stiger raskt"
+    "pl":
+      say: "Glukoza wynosi [value] i [trend]."
+      decimal: ","
+      falling_fast: "szybko spada"
+      falling: "spada"
+      steady: "jest stabilna"
+      rising: "rośnie"
+      rising_fast: "szybko rośnie"
+    "pt-BR":
+      say: "A glicose está em [value] e [trend]."
+      decimal: ","
+      falling_fast: "caindo rápido"
+      falling: "caindo"
+      steady: "estável"
+      rising: "subindo"
+      rising_fast: "subindo rápido"
+    "pt-PT":
+      say: "A glicose está em [value] e [trend]."
+      decimal: ","
+      falling_fast: "a descer rápido"
+      falling: "a descer"
+      steady: "estável"
+      rising: "a subir"
+      rising_fast: "a subir rápido"
+    "fi":
+      say: "Glukoosi on [value] ja [trend]."
+      decimal: ","
+      falling_fast: "laskee nopeasti"
+      falling: "laskee"
+      steady: "vakaa"
+      rising: "nousee"
+      rising_fast: "nousee nopeasti"
+    "sv":
+      say: "Glukosvärdet är [value] och [trend]."
+      decimal: ","
+      falling_fast: "sjunker snabbt"
+      falling: "sjunker"
+      steady: "stabilt"
+      rising: "stiger"
+      rising_fast: "stiger snabbt"
+    "ka":
+      say: "გლუკოზა არის [value] და [trend]."
+      decimal: ","
+      falling_fast: "სწრაფად ეცემა"
+      falling: "ეცემა"
+      steady: "სტაბილურია"
+      rising: "იზრდება"
+      rising_fast: "სწრაფად იზრდება"
+    "ja":
+      say: "グルコース値は[value]で、[trend]。"
+      decimal: "."
+      falling_fast: "急低下中です"
+      falling: "低下中です"
+      steady: "安定しています"
+      rising: "上昇中です"
+      rising_fast: "急上昇中です"
 
 condition:
   - condition: template
@@ -99,4 +285,7 @@ action:
     data:
       media_player_entity_id: !input speaker
       message: >-
-        Glucose is {{ states(glucose_sensor) }} and {{ trend_words.get(states(trend_sensor), 'steady') }}.
+        {% set words = sentences.get(language, sentences['en']) %}
+        {% set value = states(glucose_sensor) | replace('.', words['decimal']) %}
+        {% set trend = words.get(states(trend_sensor), words['steady']) %}
+        {{ words['say'] | replace('[value]', value) | replace('[trend]', trend) }}
